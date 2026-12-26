@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EPP Norte Industrial — Catálogo, Imágenes y Cotización B2B</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --surface: #ffffff;
+      --text: #182026;
+      --muted: #566370;
+      --accent: #0f4c81;
+      --accent-dark: #093357;
+      --mp: #009ee3;
+      --mp-dark: #007eb5;
+      --border: #d9e1e8;
+      --ok: #137333;
+      --ok-bg: #e6f4ea;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { font-weight: 800; font-size: 1.1rem; color: var(--accent); }
+    .nav-links { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.92rem; }
+    .nav-links a { color: var(--text); text-decoration: none; font-weight: 600; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 24px 20px 60px; }
+    .hero {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+      color: #fff;
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 1.7rem; }
+    .hero p { margin: 0 0 18px; color: #e3eef8; max-width: 760px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 0;
+      border-radius: 8px;
+      padding: 11px 16px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-mp { background: var(--mp); color: #fff; }
+    .btn-mp:hover { background: var(--mp-dark); }
+    .btn-light { background: #fff; color: var(--accent-dark); }
+    .btn-outline { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+    .grid-2 { display: grid; grid-template-columns: 1.45fr 1fr; gap: 22px; align-items: start; }
+    @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .card h2, .card h3 { margin-top: 0; }
+    .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+    .prod {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      background: #fcfdfe;
+    }
+    .prod-img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #eef2f6;
+      border: 1px solid var(--border);
+    }
+    .sku { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+    .price { font-size: 1.05rem; font-weight: 800; color: var(--accent-dark); }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; color: var(--text); }
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      background: #fff;
+    }
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+    .full { grid-column: 1 / -1; }
+    .summary-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed var(--border); font-size: 0.93rem; }
+    .summary-total { display: flex; justify-content: space-between; padding-top: 10px; font-weight: 800; font-size: 1.1rem; }
+    .notice {
+      background: var(--ok-bg);
+      color: var(--ok);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      margin-top: 12px;
+    }
+    .folio-box {
+      margin-top: 14px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+      white-space: pre-wrap;
+      font-size: 0.88rem;
+    }
+    .cart-item { display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
+    .small-btn { padding: 4px 8px; font-size: 0.78rem; border-radius: 6px; border: 1px solid var(--border); background: #fff; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">EPP Norte Industrial</div>
+      <nav class="nav-links">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#pedido">Cotización y Pago</a>
+        <a href="https://link.mercadopago.cl/eppnorte" target="_blank" rel="noopener">Mercado Pago</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Abastecimiento EPP Industrial — Zona Norte</h1>
+      <p>
+        Catálogo visual con fichas de referencia, cálculo neto + IVA (19%), cotización B2B, conciliación por folio y pago directo en Mercado Pago.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-mp" href="https://link.mercadopago.cl/eppnorte" target="_blank" rel="noopener">
+          Pagar en Mercado Pago
+        </a>
+        <a class="btn btn-light" href="#pedido">Ingresar datos de empresa</a>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <div>
+        <section class="card" id="catalogo">
+          <h2>Catálogo Base con Imágenes Referenciales (CLP)</h2>
+          <p style="color:var(--muted);font-size:0.9rem;margin-top:-6px;">
+            Las imágenes SVG integradas sirven como vista previa inmediata; puedes reemplazarlas por fotos reales de tus proveedores (<code>assets/</code>).
+          </p>
+          <div class="products" id="productList"></div>
+        </section>
+
+        <section class="card" id="pedido">
+          <h2>Datos de Empresa, Facturación y Conciliación de Pago</h2>
+          <form id="orderForm" class="form-grid">
+            <div>
+              <label for="empresa">Razón Social / Nombre</label>
+              <input id="empresa" name="empresa" required placeholder="Ej. Constructora Norte SpA" />
+            </div>
+            <div>
+              <label for="rut">RUT Empresa o Persona</label>
+              <input id="rut" name="rut" required placeholder="Ej. 76.123.456-7" />
+            </div>
+            <div>
+              <label for="contacto">Nombre de Contacto</label>
+              <input id="contacto" name="contacto" required placeholder="Ej. Camila Rojas" />
+            </div>
+            <div>
+              <label for="email">Correo para Cotización / Factura</label>
+              <input id="email" name="email" type="email" required placeholder="compras@empresa.cl" />
+            </div>
+            <div>
+              <label for="documento">Documento Tributario</label>
+              <select id="documento" name="documento">
+                <option value="Factura Electrónica">Factura Electrónica</option>
+                <option value="Boleta / Cotización">Boleta / Cotización</option>
+                <option value="Orden de Compra">Orden de Compra</option>
+              </select>
+            </div>
+            <div>
+              <label for="comuna">Comuna / Faena de Despacho</label>
+              <input id="comuna" name="comuna" required placeholder="Ej. Antofagasta / Coquimbo" />
+            </div>
+            <div>
+              <label for="folioPago">Folio de Cotización / Referencia</label>
+              <input id="folioPago" name="folioPago" readonly />
+            </div>
+            <div>
+              <label for="comprobante">N° Comprobante Mercado Pago</label>
+              <input id="comprobante" name="comprobante" placeholder="Ej. MP-9843210 (o 'Pendiente')" />
+            </div>
+            <div class="full">
+              <label for="notas">Tallas, Certificaciones o Instrucciones</label>
+              <textarea id="notas" name="notas" rows="3" placeholder="Ej. Botines talla 42, solicitar ficha técnica antes de despachar."></textarea>
+            </div>
+            <div class="full" style="display:flex;flex-wrap:wrap;gap:10px;">
+              <button type="submit" class="btn btn-light" style="background:var(--accent);color:#fff;">
+                Generar Folio y Resumen
+              </button>
+              <button type="button" id="btnCopiar" class="btn btn-outline">
+                Copiar Folio y Resumen
+              </button>
+              <a class="btn btn-mp" href="https://link.mercadopago.cl/eppnorte" target="_blank" rel="noopener">
+                Abrir Link Mercado Pago
+              </a>
+              <button type="button" id="btnWhatsapp" class="btn btn-outline">
+                Enviar por WhatsApp
+              </button>
+              <button type="button" id="btnCorreo" class="btn btn-outline">
+                Enviar por Correo
+              </button>
+            </div>
+          </form>
+          <div id="statusNotice" class="notice" style="display:none;"></div>
+          <div id="summaryOutput" class="folio-box" style="display:none;"></div>
+        </section>
+      </div>
+
+      <aside class="card" style="position:sticky;top:76px;">
+        <h3>Resumen de Lote</h3>
+        <div id="cartItems"></div>
+        <div style="margin-top:12px;">
+          <div class="summary-row"><span>Neto</span><strong id="netoVal">$0</strong></div>
+          <div class="summary-row"><span>IVA (19%)</span><strong id="ivaVal">$0</strong></div>
+          <div class="summary-total"><span>Total CLP</span><span id="totalVal">$0</span></div>
+        </div>
+        <div style="margin-top:14px;display:grid;gap:8px;">
+          <a class="btn btn-mp" href="https://link.mercadopago.cl/eppnorte" target="_blank" rel="noopener">
+            Pagar Total en Mercado Pago
+          </a>
+          <small style="color:var(--muted);">
+            Enlace oficial configurado: <strong>https://link.mercadopago.cl/eppnorte</strong>. Recuerda adjuntar tu comprobante tras pagar.
+          </small>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    const MERCADO_PAGO_LINK = "https://link.mercadopago.cl/eppnorte";
+    const WHATSAPP_NUMBER = "56920693227";
+    const CONTACT_EMAIL = "contacto.eppnorte@gmail.com";
+    const FORMSPREE_ENDPOINT = ""; // Opcional: pega aquí tu endpoint https://formspree.io/f/xxxx
+
+    function makeSvgDataUrl(label, badge, bg1, bg2) {
+      const svg = [
+        '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360">',
+        '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">',
+        `<stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/>`,
+        '</linearGradient></defs>',
+        '<rect width="600" height="360" fill="url(#g)"/>',
+        '<rect x="28" y="28" width="544" height="304" rx="16" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.35)"/>',
+        `<text x="52" y="84" fill="#ffffff" font-family="system-ui,sans-serif" font-size="22" font-weight="700">${badge}</text>`,
+        `<text x="52" y="190" fill="#ffffff" font-family="system-ui,sans-serif" font-size="34" font-weight="800">${label}</text>`,
+        '<text x="52" y="298" fill="rgba(255,255,255,0.85)" font-family="system-ui,sans-serif" font-size="18">EPP Norte Industrial · Vista Previa</text>',
+        '</svg>'
+      ].join("");
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    const PRODUCTS = [
+      {
+        sku: "EPP-01",
+        name: "Botín Seguridad Puntera Certificada",
+        unit: "Par",
+        price: 39000,
+        img: makeSvgDataUrl("Botín de Seguridad", "CALZADO · NCh", "#0f4c81", "#1e3a5f")
+      },
+      {
+        sku: "EPP-02",
+        name: "Guantes Nitrilo / Anticorte (Pack 12)",
+        unit: "Pack",
+        price: 26000,
+        img: makeSvgDataUrl("Guantes Nitrilo x12", "MANOS · EN388", "#1f4e5f", "#143642")
+      },
+      {
+        sku: "EPP-03",
+        name: "Respirador Medio Rostro + Filtros",
+        unit: "Kit",
+        price: 24500,
+        img: makeSvgDataUrl("Respirador + Filtros", "RESPIRATORIA", "#2b4c7e", "#1d2d44")
+      },
+      {
+        sku: "EPP-04",
+        name: "Lentes UV Antiempañantes (Pack 10)",
+        unit: "Pack",
+        price: 29500,
+        img: makeSvgDataUrl("Lentes UV x10", "VISUAL · ANSI Z87", "#0d5c63", "#093a3e")
+      },
+      {
+        sku: "EPP-05",
+        name: "Casco Seguridad Ruleta + Barbiquejo",
+        unit: "Unidad",
+        price: 22000,
+        img: makeSvgDataUrl("Casco Industrial", "CABEZA · DIELÉCTRICO", "#3d5a80", "#293241")
+      }
+    ];
+
+    const cart = new Map();
+    const folio = "EPP-" + new Date().toISOString().slice(0, 10).replace(/-/g, "") + "-" + Math.floor(1000 + Math.random() * 9000);
+    document.getElementById("folioPago").value = folio;
+
+    const clp = (n) => new Intl.NumberFormat("es-CL", { style: "currency", currency: "CLP", maximumFractionDigits: 0 }).format(n);
+
+    function renderProducts() {
+      const el = document.getElementById("productList");
+      el.innerHTML = PRODUCTS.map((p) => [
+        '<div class="prod">',
+        '<div>',
+        `<img class="prod-img" src="${p.img}" alt="${p.name}" loading="lazy" />`,
+        `<div class="sku" style="margin-top:8px;">${p.sku} · ${p.unit}</div>`,
+        `<strong>${p.name}</strong>`,
+        '</div>',
+        '<div>',
+        `<div class="price">${clp(p.price)} <span style="font-size:0.75rem;color:var(--muted);font-weight:500;">neto</span></div>`,
+        `<button type="button" class="btn btn-outline" style="width:100%;margin-top:8px;padding:8px;" onclick="addToCart('${p.sku}')">Agregar al lote</button>`,
+        '</div>',
+        '</div>'
+      ].join("")).join("");
+    }
+
+    function addToCart(sku) {
+      const prod = PRODUCTS.find((p) => p.sku === sku);
+      if (!prod) return;
+      const current = cart.get(sku) || { ...prod, qty: 0 };
+      current.qty += 1;
+      cart.set(sku, current);
+      renderCart();
+    }
+
+    function changeQty(sku, delta) {
+      const current = cart.get(sku);
+      if (!current) return;
+      current.qty += delta;
+      if (current.qty <= 0) cart.delete(sku);
+      renderCart();
+    }
+
+    function renderCart() {
+      const el = document.getElementById("cartItems");
+      if (cart.size === 0) {
+        el.innerHTML = '<p style="color:var(--muted);font-size:0.88rem;">Agrega productos para calcular el lote.</p>';
+      } else {
+        el.innerHTML = Array.from(cart.values()).map((item) => [
+          '<div class="cart-item">',
+          `<div><strong>${item.name}</strong><br/><span style="color:var(--muted);">${clp(item.price * item.qty)} neto</span></div>`,
+          '<div style="display:flex;align-items:center;gap:6px;">',
+          `<button type="button" class="small-btn" onclick="changeQty('${item.sku}', -1)">-</button>`,
+          `<span>${item.qty}</span>`,
+          `<button type="button" class="small-btn" onclick="changeQty('${item.sku}', 1)">+</button>`,
+          '</div>',
+          '</div>'
+        ].join("")).join("");
+      }
+      const neto = Array.from(cart.values()).reduce((sum, i) => sum + i.price * i.qty, 0);
+      const iva = Math.round(neto * 0.19);
+      const total = neto + iva;
+      document.getElementById("netoVal").textContent = clp(neto);
+      document.getElementById("ivaVal").textContent = clp(iva);
+      document.getElementById("totalVal").textContent = clp(total);
+      return { neto, iva, total };
+    }
+
+    function buildSummaryText() {
+      const { neto, iva, total } = renderCart();
+      const itemsText = cart.size
+        ? Array.from(cart.values()).map((i) => `- ${i.sku} ${i.name} x${i.qty} (${clp(i.price * i.qty)} neto)`).join("\n")
+        : "- Sin ítems seleccionados (cotización abierta)";
+      return [
+        `FOLIO: ${document.getElementById("folioPago").value}`,
+        `EMPRESA: ${document.getElementById("empresa").value || "-"}`,
+        `RUT: ${document.getElementById("rut").value || "-"}`,
+        `CONTACTO: ${document.getElementById("contacto").value || "-"} (${document.getElementById("email").value || "-"})`,
+        `DOCUMENTO: ${document.getElementById("documento").value}`,
+        `DESPACHO: ${document.getElementById("comuna").value || "-"}`,
+        `COMPROBANTE MP: ${document.getElementById("comprobante").value || "Pendiente"}`,
+        `LINK PAGO: ${MERCADO_PAGO_LINK}`,
+        `DETALLE:\n${itemsText}`,
+        `NETO: ${clp(neto)} | IVA 19%: ${clp(iva)} | TOTAL: ${clp(total)}`,
+        `NOTAS: ${document.getElementById("notas").value || "-"}`
+      ].join("\n");
+    }
+
+    document.getElementById("orderForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const summary = buildSummaryText();
+      const out = document.getElementById("summaryOutput");
+      const notice = document.getElementById("statusNotice");
+      out.textContent = summary;
+      out.style.display = "block";
+      notice.textContent = "Resumen generado. Completa el pago en Mercado Pago y adjunta tu comprobante.";
+      notice.style.display = "block";
+
+      if (FORMSPREE_ENDPOINT) {
+        try {
+          await fetch(FORMSPREE_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({ folio: document.getElementById("folioPago").value, summary })
+          });
+          notice.textContent = "Resumen generado y enviado al formulario de correo.";
+        } catch (_) {
+          notice.textContent = "Resumen generado (no se pudo enviar por Formspree; usa WhatsApp o Correo).";
+        }
+      }
+    });
+
+    document.getElementById("btnCopiar").addEventListener("click", async () => {
+      const summary = buildSummaryText();
+      const out = document.getElementById("summaryOutput");
+      const notice = document.getElementById("statusNotice");
+      out.textContent = summary;
+      out.style.display = "block";
+      try {
+        await navigator.clipboard.writeText(summary);
+        notice.textContent = "Folio y resumen copiados al portapapeles.";
+      } catch (_) {
+        notice.textContent = "Resumen listo en pantalla para copiar manualmente.";
+      }
+      notice.style.display = "block";
+    });
+
+    document.getElementById("btnWhatsapp").addEventListener("click", () => {
+      const text = encodeURIComponent(buildSummaryText());
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank", "noopener");
+    });
+
+    document.getElementById("btnCorreo").addEventListener("click", () => {
+      const subject = encodeURIComponent(`Orden EPP Norte - ${document.getElementById("folioPago").value}`);
+      const body = encodeURIComponent(buildSummaryText());
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    });
+
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
